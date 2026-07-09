@@ -1,0 +1,41 @@
+{
+  "schema": "nomos.skillguard.policy_profile.v0.1",
+  "policy_profile": "default.v0.1",
+  "policy_version": "0.1.0",
+  "ruleset_version": "1",
+  "description": "Conservative public SkillGuard MVP profile. INCOMPLETE always outranks PASS. BLOCK is driven by hard, evidence-backed rules — never by score alone.",
+  "severity_weights": "skillguard-severity-weights.v0.1",
+  "category_weights": "skillguard-category-weights.v0.1",
+  "required_scanners": ["skill_static"],
+  "conditionally_required_scanners": {
+    "dependency_npm": "npm_lockfile_present"
+  },
+  "scope_optional_scanners": ["dependency_pypi"],
+  "score_bands": [
+    {"band": "MINIMAL", "min": 0, "max": 9},
+    {"band": "LOW", "min": 10, "max": 24},
+    {"band": "MODERATE", "min": 25, "max": 49},
+    {"band": "ELEVATED", "min": 50, "max": 74},
+    {"band": "HIGH", "min": 75, "max": 89},
+    {"band": "CRITICAL", "min": 90, "max": 100}
+  ],
+  "decision_thresholds": {
+    "warn_min_score": 10,
+    "score_only_block": null
+  },
+  "block_rules": [
+    "SG-BLOCK-B1-REJECT-EXECUTION-001",
+    "SG-BLOCK-SECRET-VALUE-001",
+    "SG-BLOCK-CRITICAL-DEP-001"
+  ],
+  "warn_rules": [
+    "SG-WARN-B1-HIGH-RISK-INTEGRATION-001",
+    "SG-WARN-B1-REVIEW-REQUIRED-001",
+    "SG-WARN-HIGH-FINDING-001",
+    "SG-WARN-MULTIPLE-MEDIUM-001",
+    "SG-WARN-KNOWN-VULN-001",
+    "SG-WARN-SCORE-BAND-001"
+  ],
+  "warn_multiple_medium_threshold": 2,
+  "pypi_incomplete_if_in_scope": true
+}

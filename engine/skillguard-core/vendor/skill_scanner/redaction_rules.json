@@ -1,0 +1,26 @@
+{
+  "_note": "Server-side redaction policy. Applied by the projector BEFORE any field reaches the frontend. Default posture: deny-by-default — only explicitly allowlisted, projected fields are emitted.",
+  "never_emit": [
+    "private_key", "seed", "mnemonic", "raw_pem", "plaintext_secret",
+    "authorization_header", "cookie", "set-cookie", "session_token",
+    "x-payment", "x_payment_payload", "card", "pan",
+    "raw_connection_string", "db_password", "api_secret"
+  ],
+  "transform_before_emit": {
+    "ip": "bucket to /24 or hash (sha256, salted, truncated) — never raw",
+    "tx_hash": "hash or truncate (e.g. aa8e83c0...) — never full raw unless already public + explicitly allowlisted",
+    "correlation_id": "hash/truncate",
+    "signature": "truncate to fingerprint (ed25519:xxxx...) — value is public but shown short",
+    "intent_text": "replace with redacted_intent_class label only",
+    "wallet_address": "show receive payTo reference truncated; never spend keys"
+  },
+  "allow_emit": [
+    "record_hash", "previous_record_hash", "receipt_hash", "source_hash",
+    "signing_key_id", "route_class", "method_class", "redacted_intent_class",
+    "execution_authorized", "payment_authorized_by_nomos", "phase8_authorized",
+    "no_settlement_by_nomos", "no_wallet_signing", "observed_only", "stage",
+    "crypto_valid", "trust_valid", "status", "size", "wal_size", "ts", "severity", "category", "source"
+  ],
+  "scan_on_export": "every export is re-scanned for never_emit patterns; a single hit aborts the export",
+  "principle": "every dangerous value must be hashed, bucketed, redacted or omitted; frontend receives only safe projected fields"
+}

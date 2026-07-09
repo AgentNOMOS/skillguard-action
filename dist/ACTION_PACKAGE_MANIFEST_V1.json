@@ -1,0 +1,51 @@
+{
+  "action": "AgentNOMOS/skillguard-action",
+  "boundary": "LOCAL_SCAN_RESULT / NOT_A_SIGNED_PRODUCTION_RECEIPT",
+  "engine": {
+    "detection_and_policy_semantics": "proven equivalent to the SkillGuard skill_static + policy engine",
+    "equivalence": "PUBLIC_SAFE_ENGINE_EQUIVALENCE_PASS",
+    "integrity_manifest": "engine/INTEGRITY.sha256",
+    "kind": "public_safe_repackage",
+    "provenance_reference_hashes": {
+      "core": "ec8c6ae5db63121c011ccaf0833270a1dd9836adc393169b33d11fa79e440114",
+      "policy": "e67b56b0",
+      "skill_static_scanner": "cc7bc60f8d4bd5b39a5c34f8cef68f2819ea4fe2653bc6beb720c8bd4f9e589e"
+    }
+  },
+  "exit_codes": {
+    "0": "ok",
+    "1": "fail-on threshold crossed",
+    "2": "config",
+    "3": "internal",
+    "4": "resource"
+  },
+  "file_count": 77,
+  "inputs": [
+    "path",
+    "policy",
+    "fail-on",
+    "output-format",
+    "sarif",
+    "exclude",
+    "max-files",
+    "max-file-size"
+  ],
+  "outputs": [
+    "verdict",
+    "exit-code",
+    "report-path",
+    "sarif-path",
+    "scan-digest",
+    "finding-count",
+    "high-risk-count"
+  ],
+  "runtime": "python3 stdlib only; no third-party runtime dependencies",
+  "schema": "nomos.skillguard.action_package_manifest.v1",
+  "seals": {
+    "ACTION_PACKAGE_SEAL": "6d2d97cbcbdf56d866c58c486402187da9d32ed0e00e17e47125103d804ed55e",
+    "ACTION_RUNTIME_SEAL": "43c165cf0a69e485db4877a3913c41f89b317bd5db762b346ef284a3028cec98",
+    "ACTION_TEST_SEAL": "03a6b041ef95dc485a459cc7f07ecf49211e75d8a60688aeb2dc221c34c8a4b1",
+    "PUBLIC_SAFE_ENGINE_SEAL": "b8a788bd662a30c3ef35df14835107f3df74a8f614aeaaee0181f6e33a7e0fdf"
+  },
+  "version": "v0.1.0"
+}

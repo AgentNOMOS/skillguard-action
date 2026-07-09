@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "nomos.skillguard.policy_profile.v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "policy_profile", "policy_version", "ruleset_version", "severity_weights", "category_weights", "required_scanners", "score_bands", "decision_thresholds", "block_rules", "warn_rules"],
+  "properties": {
+    "schema": {"const": "nomos.skillguard.policy_profile.v0.1"},
+    "policy_profile": {"type": "string"},
+    "policy_version": {"type": "string"},
+    "ruleset_version": {"type": "string"},
+    "description": {"type": "string"},
+    "severity_weights": {"type": "string"},
+    "category_weights": {"type": "string"},
+    "required_scanners": {"type": "array", "items": {"type": "string"}},
+    "conditionally_required_scanners": {"type": "object"},
+    "scope_optional_scanners": {"type": "array", "items": {"type": "string"}},
+    "score_bands": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["band", "min", "max"],
+      "properties": {"band": {"type": "string"}, "min": {"type": "integer"}, "max": {"type": "integer"}}}},
+    "decision_thresholds": {"type": "object"},
+    "block_rules": {"type": "array", "items": {"type": "string"}},
+    "warn_rules": {"type": "array", "items": {"type": "string"}},
+    "warn_multiple_medium_threshold": {"type": "integer"},
+    "pypi_incomplete_if_in_scope": {"type": "boolean"}
+  }
+}

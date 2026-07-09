@@ -1,0 +1,136 @@
+# GitHub-hosted integration test for the SkillGuard Action.
+# Fork-PR safe: read-only token, no secrets, no id-token, no write scopes.
+# Exercises the exit-code contract, no-code-execution, and network independence
+# by running the local action (uses: ./) on GitHub-hosted runners.
+name: integration
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pass-fixture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with: { persist-credentials: false, fetch-depth: 1 }
+      - id: sg
+        uses: ./
+        with:
+          path: fixtures/ci/pass
+          policy: default.v0.1
+          fail-on: block
+          output-format: both
+      - name: assert PASS / exit 0
+        run: |
+          echo "verdict=${{ steps.sg.outputs.verdict }} exit=${{ steps.sg.outputs.exit-code }}"
+          test "${{ steps.sg.outputs.verdict }}" = "PASS"
+          test "${{ steps.sg.outputs.exit-code }}" = "0"
+
+  fail-fixture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with: { persist-credentials: false, fetch-depth: 1 }
+      - id: sg
+        continue-on-error: true
+        uses: ./
+        with:
+          path: fixtures/ci/blocking
+          policy: default.v0.1
+          fail-on: block
+      - name: assert BLOCK / exit 1 / step failed
+        run: |
+          echo "outcome=${{ steps.sg.outcome }} verdict=${{ steps.sg.outputs.verdict }} exit=${{ steps.sg.outputs.exit-code }}"
+          test "${{ steps.sg.outcome }}" = "failure"
+          test "${{ steps.sg.outputs.verdict }}" = "BLOCK"
+          test "${{ steps.sg.outputs.exit-code }}" = "1"
+
+  config-error:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with: { persist-credentials: false, fetch-depth: 1 }
+      - id: sg
+        continue-on-error: true
+        uses: ./
+        with:
+          path: fixtures/ci/pass
+          policy: not-a-real-policy
+      - name: assert exit 2 (config)
+        run: |
+          echo "outcome=${{ steps.sg.outcome }} exit=${{ steps.sg.outputs.exit-code }}"
+          test "${{ steps.sg.outcome }}" = "failure"
+          test "${{ steps.sg.outputs.exit-code }}" = "2"
+
+  resource-limit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with: { persist-credentials: false, fetch-depth: 1 }
+      - id: sg
+        continue-on-error: true
+        uses: ./
+        with:
+          path: fixtures/malicious
+          max-files: 1
+      - name: assert exit 4 (resource)
+        run: |
+          echo "outcome=${{ steps.sg.outcome }} exit=${{ steps.sg.outputs.exit-code }}"
+          test "${{ steps.sg.outcome }}" = "failure"
+          test "${{ steps.sg.outputs.exit-code }}" = "4"
+
+  no-code-execution:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with: { persist-credentials: false, fetch-depth: 1 }
+      - name: pre-check no tripwire markers
+        run: '! ls /tmp/SKILLGUARD_PWNED_* 2>/dev/null || (echo "unexpected pre-existing marker" && exit 1)'
+      - id: sg
+        continue-on-error: true
+        uses: ./
+        with:
+          path: fixtures/malicious
+          fail-on: never
+      - name: assert no code executed (no markers, package.json/setup.py/Makefile/hooks never run)
+        run: |
+          echo "verdict=${{ steps.sg.outputs.verdict }} exit=${{ steps.sg.outputs.exit-code }}"
+          test "${{ steps.sg.outputs.exit-code }}" = "0"
+          if ls /tmp/SKILLGUARD_PWNED_* 2>/dev/null; then echo "CODE WAS EXECUTED"; exit 1; fi
+          echo "NO_REPOSITORY_CODE_EXECUTION: confirmed"
+
+  network-independence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with: { persist-credentials: false, fetch-depth: 1 }
+      - name: assert no networking imports in runtime code
+        run: |
+          if grep -rEn '^[[:space:]]*(import|from)[[:space:]]+(socket|urllib|http\.client|requests|ftplib|telnetlib|smtplib|asyncio|aiohttp)' engine src bin; then
+            echo "networking import found in runtime engine/adapter"; exit 1
+          fi
+          echo "no networking imports in runtime code"
+      - id: sg
+        uses: ./
+        with:
+          path: fixtures/ci/pass
+          fail-on: block
+      - name: assert action completes with no external dependency
+        run: |
+          test "${{ steps.sg.outputs.verdict }}" = "PASS"
+          echo "NETWORK_INDEPENDENCE: action needs no SkillGuard/NOMOS/external endpoint"
+
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with: { persist-credentials: false, fetch-depth: 1 }
+      - name: install pytest (CI tooling only)
+        run: python3 -m pip install --quiet pytest
+      - name: run action unit test suite
+        run: python3 -m pytest tests -q

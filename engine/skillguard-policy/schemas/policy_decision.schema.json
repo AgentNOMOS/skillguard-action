@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "nomos.skillguard.policy_decision.v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "policy_profile", "policy_version", "policy_hash", "ruleset_version",
+               "coverage_status", "risk_decision", "risk_score", "score_band",
+               "triggered_rules", "decision_reasons", "rule_trace", "finding_summary",
+               "category_summary", "limitations", "claim_text", "decision_hash"],
+  "properties": {
+    "schema": {"const": "nomos.skillguard.policy_decision.v0.1"},
+    "policy_profile": {"type": "string"},
+    "policy_version": {"type": "string"},
+    "policy_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "ruleset_version": {"type": "string"},
+    "source_hash": {"type": ["string", "null"]},
+    "workspace_hash": {"type": ["string", "null"]},
+    "scan_result_hash": {"type": ["string", "null"]},
+    "coverage_status": {"enum": ["COMPLETE", "INCOMPLETE", "FAILED"]},
+    "risk_decision": {"enum": ["PASS", "WARN", "BLOCK", "INCOMPLETE"]},
+    "risk_score": {"type": ["integer", "null"], "minimum": 0, "maximum": 100},
+    "score_band": {"enum": ["MINIMAL", "LOW", "MODERATE", "ELEVATED", "HIGH", "CRITICAL", "NOT_SCORED"]},
+    "triggered_rules": {"type": "array", "items": {"type": "string"}},
+    "decision_reasons": {"type": "array"},
+    "rule_trace": {"type": "array", "items": {"$ref": "nomos.skillguard.rule_trace.v0.1"}},
+    "finding_summary": {"type": "object"},
+    "category_summary": {"type": "object"},
+    "limitations": {"type": "array"},
+    "score_trace": {"type": "array"},
+    "claim_text": {"type": "string"},
+    "decision_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+  }
+}

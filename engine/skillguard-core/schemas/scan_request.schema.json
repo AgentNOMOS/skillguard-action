@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "nomos.skillguard.scan_request.v0.1",
+  "title": "SkillGuard scan request (B1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "scan_id", "source_type", "source_path", "source_hash", "policy_version", "enabled_scanners"],
+  "properties": {
+    "schema": {"const": "nomos.skillguard.scan_request.v0.1"},
+    "scan_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,128}$"},
+    "source_type": {"enum": ["directory", "file"]},
+    "source_path": {"type": "string", "pattern": "^/"},
+    "source_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "policy_version": {"type": "string"},
+    "enabled_scanners": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"enum": ["skill_static", "dependency_npm", "dependency_pypi"]}
+    }
+  }
+}

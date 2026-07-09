@@ -1,0 +1,34 @@
+# Safe default SkillGuard workflow.
+# Untrusted-fork-PR safe: read-only token, no secrets, no id-token, no write scopes.
+# Third-party actions are pinned to full commit SHAs.
+name: SkillGuard
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  skillguard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          submodules: false
+          lfs: false
+
+      - name: Run SkillGuard
+        uses: AgentNOMOS/skillguard-action@v0.1.0
+        with:
+          path: .
+          policy: default.v0.1
+          fail-on: block
+          output-format: both
+          sarif: false

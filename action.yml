@@ -1,0 +1,81 @@
+name: 'SkillGuard'
+description: >-
+  Local static SkillGuard scan of a repository. Static analysis only — never executes,
+  imports, installs, or fetches repository code. No source upload, no telemetry, no secrets required.
+author: 'NOMOS (agentnomos.com)'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  path:
+    description: 'Relative path inside GITHUB_WORKSPACE to scan.'
+    required: false
+    default: '.'
+  policy:
+    description: 'Sealed SkillGuard policy profile: default.v0.1 (public MVP) or strict.v0.1.'
+    required: false
+    default: 'default.v0.1'
+  fail-on:
+    description: 'Exit non-zero when the verdict reaches this level: never | block | warn | incomplete.'
+    required: false
+    default: 'block'
+  output-format:
+    description: 'json | summary | both.'
+    required: false
+    default: 'both'
+  sarif:
+    description: 'Also emit a SARIF 2.1.0 report (true/false). Upload it yourself in an optional workflow.'
+    required: false
+    default: 'false'
+  exclude:
+    description: 'Optional newline- or comma-separated relative glob patterns to skip.'
+    required: false
+    default: ''
+  max-files:
+    description: 'Optional maximum number of files to scan.'
+    required: false
+    default: ''
+  max-file-size:
+    description: 'Optional maximum single-file size in bytes.'
+    required: false
+    default: ''
+
+outputs:
+  verdict:
+    description: 'PASS | WARN | BLOCK | INCOMPLETE (or *_ERROR on failure).'
+    value: ${{ steps.skillguard.outputs.verdict }}
+  exit-code:
+    description: 'Action exit code: 0 ok / 1 threshold crossed / 2 config / 3 internal / 4 resource.'
+    value: ${{ steps.skillguard.outputs.exit-code }}
+  report-path:
+    description: 'Absolute path to the JSON report.'
+    value: ${{ steps.skillguard.outputs.report-path }}
+  sarif-path:
+    description: 'Absolute path to the SARIF report (empty unless sarif=true).'
+    value: ${{ steps.skillguard.outputs.sarif-path }}
+  scan-digest:
+    description: 'Deterministic digest of the scan result.'
+    value: ${{ steps.skillguard.outputs.scan-digest }}
+  finding-count:
+    description: 'Total number of findings.'
+    value: ${{ steps.skillguard.outputs.finding-count }}
+  high-risk-count:
+    description: 'Number of critical+high findings.'
+    value: ${{ steps.skillguard.outputs.high-risk-count }}
+
+runs:
+  using: 'composite'
+  steps:
+    - id: skillguard
+      shell: bash
+      run: PYTHONPATH="${GITHUB_ACTION_PATH}/src" python3 -m skillguard_action
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_POLICY: ${{ inputs.policy }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_OUTPUT_FORMAT: ${{ inputs.output-format }}
+        INPUT_SARIF: ${{ inputs.sarif }}
+        INPUT_EXCLUDE: ${{ inputs.exclude }}
+        INPUT_MAX_FILES: ${{ inputs.max-files }}
+        INPUT_MAX_FILE_SIZE: ${{ inputs.max-file-size }}

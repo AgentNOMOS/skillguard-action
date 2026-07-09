@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "nomos.skillguard.rule_trace.v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rule_id", "rule_version", "outcome", "effect", "inputs", "reason"],
+  "properties": {
+    "rule_id": {"type": "string"},
+    "rule_version": {"type": "string"},
+    "outcome": {"enum": ["TRIGGERED", "NOT_TRIGGERED", "NOTED"]},
+    "effect": {"enum": ["NO_EFFECT", "ADD_SCORE", "WARN", "BLOCK", "INCOMPLETE", "FAILED"]},
+    "inputs": {"type": "object"},
+    "reason": {"type": "string"}
+  }
+}

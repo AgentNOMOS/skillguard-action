@@ -1,0 +1,16 @@
+{
+  "policy": "skillguard-severity-weights.v0.1",
+  "description": "Integer base weights per severity and integer (x100) confidence multipliers. All scoring is integer-only for full determinism (no floats).",
+  "severity_base_weight": {
+    "critical": 40,
+    "high": 20,
+    "medium": 8,
+    "low": 3,
+    "info": 0
+  },
+  "confidence_multiplier_x100": {
+    "high": 100,
+    "medium": 65,
+    "low": 35
+  }
+}

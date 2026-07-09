@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "nomos.skillguard.finding.v0.1",
+  "title": "SkillGuard unified finding (B1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "finding_id", "scanner", "scanner_version", "category", "severity", "confidence", "file", "line_start", "line_end", "evidence", "message", "remediation", "references", "metadata"],
+  "properties": {
+    "schema": {"const": "nomos.skillguard.finding.v0.1"},
+    "finding_id": {"type": "string", "pattern": "^SG-[A-Z0-9-]+-[0-9a-f]{12}$"},
+    "scanner": {"enum": ["skill_static", "dependency_npm", "dependency_pypi"]},
+    "scanner_version": {"type": "string"},
+    "category": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "severity": {"enum": ["critical", "high", "medium", "low", "info"]},
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "file": {"type": "string", "pattern": "^[^/]"},
+    "line_start": {"type": "integer", "minimum": 0},
+    "line_end": {"type": "integer", "minimum": 0},
+    "evidence": {"type": "string", "maxLength": 320},
+    "message": {"type": "string"},
+    "remediation": {"type": "string"},
+    "references": {"type": "array", "items": {"type": "string"}},
+    "metadata": {"type": "object"}
+  }
+}

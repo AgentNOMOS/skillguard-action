@@ -1,0 +1,25 @@
+{
+  "engine_seal": "b8a788bd662a30c3ef35df14835107f3df74a8f614aeaaee0181f6e33a7e0fdf",
+  "export_strategy": "PUBLIC_SAFE_ENGINE_REPACKAGE",
+  "note": "The public engine is a repackage that removes internal default-path constants, the dependency-scanner/OSV provenance, and unused modules; detection rules and policy verdicts are byte-identical in behavior (proven over fixtures). The sealed scanner core on the build host is unchanged and is not exported.",
+  "package_seal": "6d2d97cbcbdf56d866c58c486402187da9d32ed0e00e17e47125103d804ed55e",
+  "public_export_internal_root_path_leaks": 0,
+  "public_export_private_repository_leaks": 0,
+  "public_export_secret_leaks": 0,
+  "schema": "nomos.skillguard.action_public_export_manifest.v1",
+  "statements": [
+    "GITHUB_ACTION_PUBLIC",
+    "LOCAL_STATIC_SCAN",
+    "PUBLIC_SAFE_ENGINE_EQUIVALENCE_PASS",
+    "NO_REPOSITORY_CODE_EXECUTION",
+    "NO_SOURCE_UPLOAD",
+    "NO_TELEMETRY",
+    "NO_SECRETS_REQUIRED",
+    "UNTRUSTED_PR_SAFE",
+    "WORKFLOW_PERMISSIONS_MINIMIZED",
+    "ACTION_DEPENDENCIES_PINNED",
+    "SEALED_SCANNER_CORE_UNCHANGED",
+    "NO_PRODUCTION_SIGNING",
+    "NO_PRODUCTION_RECEIPT"
+  ]
+}

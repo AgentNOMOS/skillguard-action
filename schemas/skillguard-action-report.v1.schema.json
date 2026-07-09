@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://verify.skillguard.agentnomos.com/schemas/skillguard-action-report.v1.schema.json",
+  "title": "SkillGuard Action report",
+  "type": "object",
+  "required": ["schema", "action_version", "policy", "verdict", "coverage_status",
+               "summary", "finding_count", "findings", "boundary", "claim"],
+  "additionalProperties": true,
+  "properties": {
+    "schema": {"const": "nomos.skillguard.action_report.v1"},
+    "action_version": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "policy": {"enum": ["default.v0.1", "strict.v0.1"]},
+    "scan_status": {"enum": ["COMPLETE", "INCOMPLETE", "FAILED"]},
+    "verdict": {"enum": ["PASS", "WARN", "BLOCK", "INCOMPLETE"]},
+    "coverage_status": {"enum": ["COMPLETE", "INCOMPLETE", "FAILED"]},
+    "risk_score": {"type": ["integer", "null"]},
+    "score_band": {"type": "string"},
+    "scan_digest": {"type": "string"},
+    "summary": {
+      "type": "object",
+      "required": ["critical", "high", "medium", "low", "info"],
+      "properties": {
+        "critical": {"type": "integer"}, "high": {"type": "integer"},
+        "medium": {"type": "integer"}, "low": {"type": "integer"}, "info": {"type": "integer"}
+      }
+    },
+    "finding_count": {"type": "integer"},
+    "high_risk_count": {"type": "integer"},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["finding_id", "category", "severity", "file", "line_start"],
+        "properties": {
+          "finding_id": {"type": "string"},
+          "category": {"type": "string"},
+          "severity": {"enum": ["critical", "high", "medium", "low", "info"]},
+          "confidence": {"type": "string"},
+          "file": {"type": "string", "pattern": "^[^/].*|^$"},
+          "line_start": {"type": "integer"},
+          "line_end": {"type": "integer"},
+          "message": {"type": "string"},
+          "remediation": {"type": "string"}
+        }
+      }
+    },
+    "boundary": {"const": "LOCAL_SCAN_RESULT / NOT_A_SIGNED_PRODUCTION_RECEIPT"},
+    "claim": {"type": "string"}
+  }
+}

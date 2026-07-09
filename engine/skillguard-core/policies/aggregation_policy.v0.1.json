@@ -1,0 +1,47 @@
+{
+  "schema": "nomos.skillguard.aggregation_policy.v0.1",
+  "policy_version": "skillguard-aggregation.v0.1",
+  "description": "B1 technical aggregation policy: severity/confidence normalization and coverage semantics ONLY. Deliberately contains NO risk score and NO PASS/WARN/BLOCK decision — that belongs to the later policy-engine CP.",
+  "evidence_max_chars": 300,
+  "advisory_snapshot_stale_max_days": 7,
+  "severity_map": {
+    "skill_static": {
+      "CRITICAL": "critical",
+      "HIGH": "high",
+      "MEDIUM": "medium",
+      "LOW": "low"
+    },
+    "dependency_hygiene": {
+      "HIGH": "high",
+      "MEDIUM": "medium",
+      "LOW": "low"
+    },
+    "advisory_label": {
+      "critical": "critical",
+      "high": "high",
+      "important": "high",
+      "moderate": "medium",
+      "medium": "medium",
+      "low": "low",
+      "info": "info",
+      "none": "info"
+    }
+  },
+  "advisory_severity_unmapped_fallback": {
+    "severity": "medium",
+    "limitation_code": "SEVERITY_ATTRIBUTION_UNMAPPED",
+    "note": "OSV severity attributions that are absent or structured (e.g. CVSS vectors) are conservatively bucketed as 'medium'; the raw attribution is preserved in finding.metadata.severity_attributed. Any UNEXPECTED plain-string label fails closed (scanner INCOMPLETE, error UNKNOWN_SEVERITY)."
+  },
+  "confidence_map": {
+    "b1_numeric_gate": 8,
+    "note": "upstream integer confidence >= 8 -> 'high'; below -> 'low' and the finding is marked tentative in metadata"
+  },
+  "overall_status_rules": {
+    "FAILED": "any enabled scanner FAILED",
+    "INCOMPLETE": "any enabled scanner INCOMPLETE or STALE_DATA, or per-file scan gaps were recorded",
+    "COMPLETE": "all enabled scanners COMPLETE, NOT_APPLICABLE or DISABLED (DISABLED/NOT_APPLICABLE must carry a machine-readable limitation)"
+  },
+  "forbidden_result_language": [
+    "safe", "certified", "fully secure", "compliant", "guaranteed", "approved"
+  ]
+}

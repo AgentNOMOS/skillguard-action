@@ -1,0 +1,41 @@
+# Optional SARIF workflow — uploads SkillGuard findings to GitHub code scanning.
+# security-events: write is required ONLY for the upload step. On untrusted fork PRs
+# GitHub does not grant write scopes, so uploads simply no-op there — safe by default.
+name: SkillGuard SARIF
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  skillguard-sarif:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          submodules: false
+          lfs: false
+
+      - name: Run SkillGuard
+        id: skillguard
+        uses: AgentNOMOS/skillguard-action@v0.1.0
+        with:
+          path: .
+          policy: default.v0.1
+          fail-on: never            # let the SARIF upload run; gate elsewhere if desired
+          output-format: summary
+          sarif: true
+
+      - name: Upload SARIF
+        if: ${{ steps.skillguard.outputs.sarif-path != '' }}
+        uses: github/codeql-action/upload-sarif@f58f0d11ebf5dedd870fab2f999275f7602cfa46 # codeql-bundle-v2.26.0
+        with:
+          sarif_file: ${{ steps.skillguard.outputs.sarif-path }}

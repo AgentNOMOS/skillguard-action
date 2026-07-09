@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "nomos.skillguard.policy_input.v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "scan_result_schema", "workspace_hash", "scan_result_hash", "requested_scanners", "policy_profile"],
+  "properties": {
+    "schema": {"const": "nomos.skillguard.policy_input.v0.1"},
+    "scan_result_schema": {"type": "string"},
+    "intake_manifest_hash": {"type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$"},
+    "workspace_hash": {"type": ["string", "null"]},
+    "scan_result_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "requested_scanners": {"type": "array", "items": {"type": "string"}},
+    "policy_profile": {"type": "string"},
+    "policy_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+  }
+}

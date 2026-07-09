@@ -1,0 +1,62 @@
+{
+  "schema": "nomos.skillguard.scanner_capabilities.v0.1",
+  "scanners": {
+    "skill_static": {
+      "scanner_version": "nomos-skillscan-b1/seal-cc7bc60f",
+      "capabilities": [
+        "static_pattern_scan",
+        "markdown_json_shell_python_js_ts",
+        "network_egress_detection",
+        "telemetry_detection",
+        "global_config_mutation_detection",
+        "dynamic_execution_detection",
+        "secret_value_and_secret_file_access_detection",
+        "prompt_injection_detection",
+        "chat_template_token_detection",
+        "file_mutation_detection",
+        "git_write_detection",
+        "package_install_detection",
+        "external_dependency_detection",
+        "persistence_detection",
+        "dormancy_classification",
+        "evidence_redaction"
+      ],
+      "detectors": 15,
+      "categories": 12,
+      "limitations": [
+        "regex_based_no_ast",
+        "per_file_analysis_only",
+        "max_file_bytes_2000000",
+        "no_binary_content_analysis"
+      ]
+    },
+    "dependency_npm": {
+      "scanner_version": "nomos-depscan-c1/seal-4aa7254e+c4c/seal-082a7435",
+      "capabilities": [
+        "npm_package_json_hygiene",
+        "npm_lockfile_v1_v2_v3",
+        "offline_osv_advisory_version_match",
+        "semver_range_evaluation",
+        "withdrawn_advisory_exclusion",
+        "alias_dedup",
+        "structural_hygiene_findings",
+        "snapshot_integrity_gate_fail_closed"
+      ],
+      "supported_formats": ["package.json", "package-lock.json v1/v2/v3", "npm-shrinkwrap.json"],
+      "unsupported_formats": ["yarn.lock", "pnpm-lock.yaml", "poetry.lock", "uv.lock", "Pipfile.lock", "pdm.lock", "Cargo.lock", "go.sum", "Gemfile.lock"],
+      "limitations": [
+        "no_reachability_or_exploitability_assessment",
+        "advisory_severity_attributed_as_is",
+        "offline_snapshot_only_no_refresh"
+      ]
+    },
+    "dependency_pypi": {
+      "scanner_version": "nomos-depscan-c4c/seal-082a7435 (matching disabled)",
+      "capabilities": [],
+      "supported_formats": [],
+      "limitations": [
+        "PYPI_MATCHING_NOT_ENABLED"
+      ]
+    }
+  }
+}

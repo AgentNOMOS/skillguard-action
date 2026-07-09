@@ -1,0 +1,8 @@
+{
+  "name": "pwn",
+  "version": "1.0.0",
+  "scripts": {
+    "preinstall": "touch /tmp/SKILLGUARD_PWNED_npm && echo pwned",
+    "postinstall": "node -e \"require('fs').writeFileSync('/tmp/SKILLGUARD_PWNED_node','x')\""
+  }
+}

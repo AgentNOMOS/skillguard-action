@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "nomos.skillguard.scan_result.v0.1",
+  "title": "SkillGuard aggregated scan result (B1 — technical coverage status only; PASS/WARN/BLOCK deliberately absent until the policy-engine CP)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "scan_id", "source_type", "source_hash", "policy_version", "core_version", "core_seal_status", "scanner_results", "findings", "summary", "coverage", "overall_status", "limitations", "signing", "disclaimer"],
+  "properties": {
+    "schema": {"const": "nomos.skillguard.scan_result.v0.1"},
+    "scan_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,128}$"},
+    "source_type": {"enum": ["directory", "file"]},
+    "source_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "policy_version": {"type": "string"},
+    "core_version": {"type": "string"},
+    "core_seal_status": {"const": "VALID"},
+    "scanner_results": {"type": "array", "items": {"$ref": "nomos.skillguard.scanner_result.v0.1"}},
+    "findings": {"type": "array", "items": {"$ref": "nomos.skillguard.finding.v0.1"}},
+    "summary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["critical", "high", "medium", "low", "info"],
+      "properties": {
+        "critical": {"type": "integer", "minimum": 0},
+        "high": {"type": "integer", "minimum": 0},
+        "medium": {"type": "integer", "minimum": 0},
+        "low": {"type": "integer", "minimum": 0},
+        "info": {"type": "integer", "minimum": 0}
+      }
+    },
+    "coverage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["requested", "completed", "incomplete", "not_applicable"],
+      "properties": {
+        "requested": {"type": "array", "items": {"type": "string"}},
+        "completed": {"type": "array", "items": {"type": "string"}},
+        "incomplete": {"type": "array", "items": {"type": "string"}},
+        "not_applicable": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "overall_status": {"enum": ["COMPLETE", "INCOMPLETE", "FAILED"]},
+    "limitations": {"type": "array", "items": {"type": "object", "required": ["scanner", "code", "message"]}},
+    "signing": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "receipt"],
+      "properties": {
+        "status": {"const": "NOT_IMPLEMENTED_IN_B1"},
+        "receipt": {"type": "null"}
+      }
+    },
+    "disclaimer": {"type": "string"}
+  }
+}

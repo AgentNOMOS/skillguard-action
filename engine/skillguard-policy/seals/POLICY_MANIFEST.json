@@ -1,0 +1,87 @@
+{
+  "file_count": 20,
+  "files": {
+    "policies/category_weights.v0.1.json": {
+      "sha256": "bb7571642bf05486fa2b3a6597f97dd78de9a565c239ff25562d26c09a64801d",
+      "size": 2737
+    },
+    "policies/default.v0.1.json": {
+      "sha256": "8fdcc3124b777af18c27158d43005f3c5fa42f3ef44f53603ff746719997849a",
+      "size": 1437
+    },
+    "policies/severity_weights.v0.1.json": {
+      "sha256": "28188023cb1bb670909cf6b97958beaa9d4d38e603753f846d59b26a07f42114",
+      "size": 412
+    },
+    "policies/strict.v0.1.json": {
+      "sha256": "d32b0e8481cbaf03cf43850b944b1bd5cd6af0cd3e76d466c6a2740a887d43f0",
+      "size": 1610
+    },
+    "schemas/policy_decision.schema.json": {
+      "sha256": "6511bb7bca3d10b0d09825b43f34412d90dfdf6734c44e8da0ff4176f9550d26",
+      "size": 1762
+    },
+    "schemas/policy_input.schema.json": {
+      "sha256": "fb5f4e8243c5ec0177b044ffd7fe9bb3a3eb1728c79dd7cb898e08f759ae7bae",
+      "size": 833
+    },
+    "schemas/policy_profile.schema.json": {
+      "sha256": "6211af56010113099359b8507f1c43f471efc8bbd69d635b56896a2b3e8719a2",
+      "size": 1470
+    },
+    "schemas/rule_trace.schema.json": {
+      "sha256": "179080530e4d38ef30d0cbc9926d53ab3c858b1656437f0c90e11d1ab96e1dea",
+      "size": 565
+    },
+    "skillguard_policy/__init__.py": {
+      "sha256": "fd2c0cc223c47093b818ac78970f8a28310ebaa7066776c4abfe1af9ace2db06",
+      "size": 758
+    },
+    "skillguard_policy/api.py": {
+      "sha256": "334e93dd7383a45cfc0b813cbd7e4f11f070a4423c92b1ad3e04a80aae9f0848",
+      "size": 4408
+    },
+    "skillguard_policy/canonical.py": {
+      "sha256": "a7650dbfea7f839590d97569f0089cf0289dee369ab893a5764f1885764e5b63",
+      "size": 1133
+    },
+    "skillguard_policy/claims.py": {
+      "sha256": "3e7b5ef90911729766587aecefd75508ee22468be1d98d7378974410bc75df8d",
+      "size": 3133
+    },
+    "skillguard_policy/coverage.py": {
+      "sha256": "2f9606b738a1e91506e09938117d2ffbd97f5c207cb7f82d61a63ba17a5d624d",
+      "size": 7208
+    },
+    "skillguard_policy/engine.py": {
+      "sha256": "9607a1beffef17ecb60399ff0325d33dca346cc6cfb9ad06dfb1b40313ff6ff0",
+      "size": 7475
+    },
+    "skillguard_policy/errors.py": {
+      "sha256": "f9be661ea8ec594a8094f9d655d23e5bc2b59054154c4bcf420f18be6e722168",
+      "size": 1000
+    },
+    "skillguard_policy/models.py": {
+      "sha256": "471595ce374c436d24d048c120296c4e33c91dccca26fd1dc6bfcb40e76a0f21",
+      "size": 4909
+    },
+    "skillguard_policy/rules.py": {
+      "sha256": "b1542e9e053a6558f304888d92b6d6817cd573903440ff41502a1a7ae2919ba9",
+      "size": 7377
+    },
+    "skillguard_policy/scoring.py": {
+      "sha256": "21599cc7eeff58375743a5a2da4448a2a05a3f56ed9f67528ddc5b6357f54cea",
+      "size": 3623
+    },
+    "skillguard_policy/trace.py": {
+      "sha256": "3bbd7a5fb355cecd0fa2ef005c162636346466dfd23af4e0de3c5121fcbd5441",
+      "size": 1551
+    },
+    "skillguard_policy/validation.py": {
+      "sha256": "630270c5189782864defd307efecbc8ac6c85a41c1917087800f0b2f9069e797",
+      "size": 5231
+    }
+  },
+  "note": "SkillGuard public-safe policy engine. Byte-identical policy semantics (profiles, weights, ruleset, claim texts) to the sealed policy engine; this integrity manifest is regenerated for the public file set.",
+  "schema": "nomos.skillguard.policy_manifest.v0.1"
+}
