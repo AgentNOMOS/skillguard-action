@@ -40,6 +40,7 @@ DEFAULT_MAX_FILE_BYTES = 10 * 1024 * 1024      # 10 MiB
 DEFAULT_MAX_TOTAL_BYTES = 200 * 1024 * 1024    # 200 MiB
 DEFAULT_MAX_DEPTH = 20
 DEFAULT_MAX_PATH_LEN = 300
+MAX_FILES_CEILING = 1_000_000                  # hard upper bound for the max-files input
 
 
 class ConfigError(Exception):
@@ -62,7 +63,10 @@ class Config:
     sarif: bool = False
     exclude: List[str] = field(default_factory=list)
     max_files: int = DEFAULT_MAX_FILES
-    max_file_bytes: int = DEFAULT_MAX_FILE_BYTES
+    # None = no per-file size ceiling (default). When the max-file-size input is set,
+    # this is the largest permitted single file; a file exceeding it fails the scan
+    # (exit 4, resource limit). Enforced in preflight_workspace before any file is read.
+    max_file_bytes: Optional[int] = None
     report_dir: str = "."
 
     @staticmethod
@@ -96,8 +100,11 @@ class Config:
             raise ConfigError(f"unknown fail-on '{self.fail_on}' (allowed: {sorted(VALID_FAIL_ON)})")
         if self.output_format not in VALID_FORMATS:
             raise ConfigError(f"unknown output-format '{self.output_format}'")
-        if self.max_files <= 0 or self.max_file_bytes <= 0:
-            raise ConfigError("max-files and max-file-size must be positive")
+        if not (0 < self.max_files <= MAX_FILES_CEILING):
+            raise ConfigError(f"max-files must be a positive integer <= {MAX_FILES_CEILING}")
+        if self.max_file_bytes is not None and not (0 < self.max_file_bytes <= DEFAULT_MAX_TOTAL_BYTES):
+            raise ConfigError(
+                f"max-file-size must be a positive integer <= {DEFAULT_MAX_TOTAL_BYTES} bytes")
 
 
 # --------------------------------------------------------------- path safety --
@@ -172,6 +179,12 @@ def preflight_workspace(root: str, cfg: Config) -> Dict:
             files += 1
             if files > cfg.max_files:
                 raise ResourceLimitError(f"file count exceeds {cfg.max_files}")
+            # per-file size ceiling (enforced only when the max-file-size input is set);
+            # checked on the file's own size before it is opened/read.
+            if cfg.max_file_bytes is not None and st.st_size > cfg.max_file_bytes:
+                raise ResourceLimitError(
+                    f"single file exceeds max-file-size ({cfg.max_file_bytes} bytes): {rel}",
+                    code="FILE_TOO_LARGE")
             total += st.st_size
             if total > DEFAULT_MAX_TOTAL_BYTES:
                 raise ResourceLimitError(f"total scan volume exceeds {DEFAULT_MAX_TOTAL_BYTES} bytes")

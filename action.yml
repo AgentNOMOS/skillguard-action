@@ -2,7 +2,7 @@ name: 'SkillGuard'
 description: >-
   Local static SkillGuard scan of a repository. Static analysis only — never executes,
   imports, installs, or fetches repository code. No source upload, no telemetry, no secrets required.
-author: 'NOMOS (agentnomos.com)'
+author: 'Murat Keskin (FeedOracle Technologies)'
 branding:
   icon: 'shield'
   color: 'blue'
@@ -37,7 +37,10 @@ inputs:
     required: false
     default: ''
   max-file-size:
-    description: 'Optional maximum single-file size in bytes.'
+    description: >-
+      Optional maximum single-file size in bytes. If set, the scan fails with exit 4
+      (resource limit) when any single file exceeds it. If unset, no per-file size limit
+      is applied (the total-volume and file-count ceilings still apply).
     required: false
     default: ''
 

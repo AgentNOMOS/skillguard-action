@@ -155,6 +155,55 @@ def test_max_files_limit(tmp_path):
         runner.preflight_workspace(root, c)
 
 
+def test_max_file_size_enforced_when_set(tmp_path):
+    # a single file over the set per-file limit fails the scan (resource limit, exit 4)
+    _mkskill(str(tmp_path), {"big.py": "x=1\n" + "y=2\n" * 5000, "small.py": "z=3\n"})
+    c = _cfg(str(tmp_path), max_file_bytes=1024)
+    c.validate()
+    root = runner.resolve_scan_root(c)
+    with pytest.raises(runner.ResourceLimitError) as ei:
+        runner.preflight_workspace(root, c)
+    assert getattr(ei.value, "code", "") == "FILE_TOO_LARGE"
+
+
+def test_max_file_size_under_limit_ok(tmp_path):
+    _mkskill(str(tmp_path), {"a.py": "x=1\n", "b.py": "y=2\n"})
+    c = _cfg(str(tmp_path), max_file_bytes=64 * 1024)
+    c.validate()
+    stats = runner.preflight_workspace(runner.resolve_scan_root(c), c)
+    assert stats["files"] == 2
+
+
+def test_max_file_size_unset_no_per_file_limit(tmp_path):
+    # default (unset) applies no per-file ceiling: a large file does not trip preflight
+    _mkskill(str(tmp_path), {"big.py": "x=1\n" + "y=2\n" * 200000})
+    c = _cfg(str(tmp_path))              # max_file_bytes stays None
+    c.validate()
+    assert c.max_file_bytes is None
+    stats = runner.preflight_workspace(runner.resolve_scan_root(c), c)
+    assert stats["files"] == 1          # scanned, not aborted
+
+
+def test_max_file_size_from_env(tmp_path):
+    c = runner.Config.from_env({"GITHUB_WORKSPACE": str(tmp_path), "INPUT_MAX_FILE_SIZE": "2048"})
+    assert c.max_file_bytes == 2048
+    c2 = runner.Config.from_env({"GITHUB_WORKSPACE": str(tmp_path)})  # unset
+    assert c2.max_file_bytes is None
+
+
+def test_max_file_size_invalid_values_rejected(tmp_path):
+    for bad in (0, -1, runner.DEFAULT_MAX_TOTAL_BYTES + 1):
+        c = _cfg(str(tmp_path), max_file_bytes=bad)
+        with pytest.raises(runner.ConfigError):
+            c.validate()
+
+
+def test_max_files_over_ceiling_rejected(tmp_path):
+    c = _cfg(str(tmp_path), max_files=runner.MAX_FILES_CEILING + 1)
+    with pytest.raises(runner.ConfigError):
+        c.validate()
+
+
 # --------------------------------------------- 21.6 GitHub command injection --
 def test_output_injection_safe(tmp_path, monkeypatch):
     out = tmp_path / "gh_output"

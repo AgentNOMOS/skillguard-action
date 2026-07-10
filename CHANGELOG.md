@@ -3,6 +3,21 @@
 All notable changes to the SkillGuard GitHub Action are documented here.
 This project adheres to Semantic Versioning.
 
+## [0.1.1] — 2026-07-10
+Pre-launch remediation (docs + input enforcement; no scanner-engine behavior change).
+
+- **`max-file-size` is now enforced.** When set, the scan fails with exit 4 (resource limit) if any
+  single file exceeds it; when unset, no per-file size cap is applied (previously the input was
+  accepted but had no effect). Both `max-files` and `max-file-size` are now strictly bounded.
+- Coordinated Vulnerability Disclosure policy expanded in `SECURITY.md` (private reporting channels,
+  scope, what to include, no bug-bounty/no-SLA).
+- Documentation/claim consistency: clarified that SkillGuard uploads no repository source to NOMOS,
+  while a GitHub artifact/SARIF upload you configure yourself goes to GitHub under your configuration
+  (not "no data ever leaves the runner"); public-scope wording matches the local-scan + public
+  verification-infrastructure reality (customer receipt issuance is not publicly available).
+- Copyright/operator identity corrected to Murat Keskin, trading as FeedOracle Technologies
+  (SkillGuard/AgentNOMOS are product/brand names, not separate legal entities). License unchanged (MIT-0).
+
 ## [0.1.0] — 2026-07-09
 Initial public release.
 

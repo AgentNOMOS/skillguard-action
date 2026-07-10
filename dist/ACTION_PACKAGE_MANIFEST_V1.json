@@ -47,5 +47,6 @@
     "ACTION_TEST_SEAL": "03a6b041ef95dc485a459cc7f07ecf49211e75d8a60688aeb2dc221c34c8a4b1",
     "PUBLIC_SAFE_ENGINE_SEAL": "b8a788bd662a30c3ef35df14835107f3df74a8f614aeaaee0181f6e33a7e0fdf"
   },
-  "version": "v0.1.0"
+  "version": "v0.1.1",
+  "patch_note": "v0.1.1 is a pre-launch remediation patch: docs/claim wording, enforced max-file-size input, expanded CVD policy, and corrected copyright/operator identity. The sealed engine is UNCHANGED (PUBLIC_SAFE_ENGINE_SEAL and engine/INTEGRITY.sha256 unchanged). The RUNTIME/TEST/PACKAGE seals recorded here are the v0.1.0 build baseline and are not recomputed in this patch."
 }

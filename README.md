@@ -35,7 +35,8 @@ account, no API key, no SkillGuard server is required.
 | `output-format` | `both` | `json` / `summary` / `both` |
 | `sarif` | `false` | also emit SARIF 2.1.0 |
 | `exclude` | – | optional relative glob patterns to skip |
-| `max-files`, `max-file-size` | – | optional resource caps |
+| `max-files` | – | optional cap on the number of files; the scan fails (exit 4) if exceeded |
+| `max-file-size` | – | optional cap on the size in bytes of any single file; the scan fails (exit 4) if exceeded. Unset = no per-file size cap (the total-volume and file-count ceilings still apply) |
 
 There are deliberately **no** `remote-url`, `access-token`, `signing-key`, or `shell-command` inputs.
 
@@ -61,10 +62,16 @@ needs no secrets and no write scopes; fork PRs cannot exfiltrate secrets through
 `persist-credentials: false`.
 
 ## 11. Privacy
-No source is uploaded anywhere. Reports stay in the runner workspace. No cookies, no tracking.
+SkillGuard runs the scan in the GitHub runner and uploads **no repository source code to
+NOMOS/SkillGuard**. Reports stay in the runner workspace by default. No cookies, no tracking.
+If your workflow separately enables a GitHub artifact or SARIF upload (see §9), that **report**
+data is sent to GitHub under your repository's configuration — not to NOMOS.
 
-## 12. No repository uploads
-`NO_SOURCE_UPLOAD`. The scan is local; nothing is sent to NOMOS/SkillGuard or any third party.
+## 12. No repository uploads to NOMOS
+`NO_SOURCE_UPLOAD_TO_NOMOS`. The Action performs analysis locally in the runner and sends no
+repository source code to NOMOS/SkillGuard. This is **not** a claim that "no data ever leaves the
+runner": if you configure a GitHub artifact/SARIF upload step, that report data goes to **GitHub**
+under your own configuration.
 
 ## 13. No telemetry
 `NO_TELEMETRY`. No network calls, DNS, update checks, or analytics at scan time.
@@ -76,10 +83,15 @@ The Action requires no GitHub secret, no OIDC token, and forwards no token to Sk
 This Action produces a **local scan result**, `NOT_A_SIGNED_PRODUCTION_RECEIPT`. It does not call the
 production signer or issue a receipt.
 
-## 16. Verify link for future receipts
-When a future signed receipt exists, verify it at
+## 16. Public verification infrastructure
+The public verification service is operational, and a synthetic **non-customer** canary receipt has
+demonstrated the signed verification path end-to-end. **Customer receipt issuance is not publicly
+available in this release** — this Action produces a local scan result, not a signed receipt (§15).
+When you are given a signed receipt id, verify it at
 `https://verify.skillguard.agentnomos.com/verify/<receipt_id>` (public keys:
-`https://verify.skillguard.agentnomos.com/.well-known/jwks.json`).
+`https://verify.skillguard.agentnomos.com/.well-known/jwks.json`). A valid receipt confirms the
+signature and bound public fields verify against the published key — it does **not** mean the assessed
+software is safe, vulnerability-free, certified, or legally compliant. **Valid ≠ safe.**
 
 ## 17. Limitations
 Static/regex analysis (not AST); skill_static coverage only (no dependency-CVE scan here); allowlisted
@@ -95,3 +107,9 @@ See [`SECURITY.md`](SECURITY.md).
 ## 20. Claim boundary
 > SkillGuard reports static indicators and policy findings. It does not certify a repository as safe,
 > secure, vulnerability-free, or legally compliant.
+
+## 21. License and copyright
+Licensed under **MIT No Attribution** (`SPDX-License-Identifier: MIT-0`); see [`LICENSE`](LICENSE).
+Copyright (c) 2026 Murat Keskin, trading as FeedOracle Technologies. **SkillGuard** and **AgentNOMOS**
+are product/brand names of the copyright holder and are not separate legal entities. This is not a
+trademark-clearance statement.
