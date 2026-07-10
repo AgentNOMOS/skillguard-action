@@ -1,4 +1,4 @@
-# GitHub-hosted integration test for the SkillGuard Action.
+# GitHub-hosted integration test for the AgentNOMOS Skill Scanner Action.
 # Fork-PR safe: read-only token, no secrets, no id-token, no write scopes.
 # Exercises the exit-code contract, no-code-execution, and network independence
 # by running the local action (uses: ./) on GitHub-hosted runners.
@@ -123,7 +123,7 @@ jobs:
       - name: assert action completes with no external dependency
         run: |
           test "${{ steps.sg.outputs.verdict }}" = "PASS"
-          echo "NETWORK_INDEPENDENCE: action needs no SkillGuard/NOMOS/external endpoint"
+          echo "NETWORK_INDEPENDENCE: action needs no NOMOS/external endpoint"
 
   unit-tests:
     runs-on: ubuntu-latest

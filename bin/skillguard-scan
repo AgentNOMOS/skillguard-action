@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local runner for the SkillGuard action (also used by `uses: ./`).
+# Local runner for the AgentNOMOS Skill Scanner action (also used by `uses: ./`).
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 exec env PYTHONPATH="$HERE/src" python3 -m skillguard_action "$@"

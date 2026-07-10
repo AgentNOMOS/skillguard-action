@@ -1,4 +1,4 @@
-"""test_action.py — SkillGuard Action test matrix (§21).
+"""test_action.py — AgentNOMOS Skill Scanner Action test matrix (§21).
 
 Covers: positive/risk scans, no-code-execution, network-block, GitHub command
 injection, workspace/path safety, resource limits, report/SARIF contract, exit

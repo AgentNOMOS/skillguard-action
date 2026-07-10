@@ -1,4 +1,4 @@
-"""__main__.py — SkillGuard Action entrypoint.
+"""__main__.py — AgentNOMOS Skill Scanner Action entrypoint.
 
 Reads inputs from the environment (INPUT_*), verifies the bundled engine, runs a
 local static scan, writes the JSON/summary/optional-SARIF reports, sets step
@@ -18,7 +18,7 @@ def _now() -> str:
 
 
 def _fail(verdict: str, code: int, msg: str) -> int:
-    ghio.error(f"SkillGuard: {msg}")
+    ghio.error(f"AgentNOMOS Skill Scanner: {msg}")
     ghio.set_output("verdict", verdict)
     ghio.set_output("exit-code", code)
     ghio.set_output("report-path", "")
@@ -78,7 +78,7 @@ def main() -> int:
     line = (f"verdict {verdict} · coverage {rep['coverage_status']} · "
             f"{rep['finding_count']} findings (engine files verified: {count}). "
             "Not a certification; valid != safe.")
-    (ghio.warning if code else ghio.notice)("SkillGuard " + line)
+    (ghio.warning if code else ghio.notice)("AgentNOMOS Skill Scanner " + line)
     return code
 
 

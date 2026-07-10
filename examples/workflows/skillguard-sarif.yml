@@ -1,7 +1,7 @@
-# Optional SARIF workflow — uploads SkillGuard findings to GitHub code scanning.
+# Optional SARIF workflow — uploads AgentNOMOS Skill Scanner findings to GitHub code scanning.
 # security-events: write is required ONLY for the upload step. On untrusted fork PRs
 # GitHub does not grant write scopes, so uploads simply no-op there — safe by default.
-name: SkillGuard SARIF
+name: AgentNOMOS Skill Scanner SARIF
 
 on:
   push:
@@ -24,9 +24,9 @@ jobs:
           submodules: false
           lfs: false
 
-      - name: Run SkillGuard
+      - name: Run AgentNOMOS Skill Scanner
         id: skillguard
-        uses: AgentNOMOS/skillguard-action@v0.1.1
+        uses: AgentNOMOS/skillguard-action@v0.2.0
         with:
           path: .
           policy: default.v0.1

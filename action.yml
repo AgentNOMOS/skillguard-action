@@ -1,6 +1,6 @@
-name: 'SkillGuard'
+name: 'AgentNOMOS Skill Scanner'
 description: >-
-  Local static SkillGuard scan of a repository. Static analysis only — never executes,
+  Local static analysis of a repository for AI-agent skills. Static analysis only — never executes,
   imports, installs, or fetches repository code. No source upload, no telemetry, no secrets required.
 author: 'Murat Keskin (FeedOracle Technologies)'
 branding:
@@ -13,7 +13,7 @@ inputs:
     required: false
     default: '.'
   policy:
-    description: 'Sealed SkillGuard policy profile: default.v0.1 (public MVP) or strict.v0.1.'
+    description: 'Sealed policy profile: default.v0.1 (public MVP) or strict.v0.1.'
     required: false
     default: 'default.v0.1'
   fail-on:

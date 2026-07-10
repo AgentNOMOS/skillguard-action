@@ -1,13 +1,18 @@
-# SkillGuard GitHub Action
+# AgentNOMOS Skill Scanner (GitHub Action)
+
+> Formerly developed under the technical name **SkillGuard**. The repository path
+> `AgentNOMOS/skillguard-action`, the Action usage path, the verification endpoints,
+> receipt IDs, the signing domain, and the package/module names are **unchanged for
+> backward compatibility**.
 
 Local, **static** security scan for AI-agent skills and repositories. It runs a public-safe
-repackage of the SkillGuard `skill_static` engine + policy engine — proven equivalent in detection
+repackage of the AgentNOMOS Skill Scanner `skill_static` engine + policy engine — proven equivalent in detection
 rules and policy verdicts — **entirely on the GitHub runner**.
 
-> **Claim boundary.** SkillGuard reports static indicators and policy findings. It does **not** certify
+> **Claim boundary.** AgentNOMOS Skill Scanner reports static indicators and policy findings. It does **not** certify
 > a repository as safe, secure, vulnerability-free, or legally compliant. **Valid ≠ safe.**
 
-## 1. What SkillGuard scans
+## 1. What AgentNOMOS Skill Scanner scans
 Text/source files in the checked-out workspace (`.md .py .js .ts .mjs .cjs .jsx .tsx .sh .bash .json`
 and `SKILL.md`) for static risk indicators: network egress, telemetry, dynamic execution, subprocess/
 shell execution, secret access, package install, git writes, file mutation, persistence, prompt
@@ -24,7 +29,7 @@ no workflow files are run. Enforced and tested (`tests/test_action.py`).
 
 ## 4. Installation
 Add the workflow from [`examples/workflows/skillguard.yml`](examples/workflows/skillguard.yml). No
-account, no API key, no SkillGuard server is required.
+account, no API key, no AgentNOMOS Skill Scanner server is required.
 
 ## 5. Inputs
 | input | default | meaning |
@@ -62,14 +67,14 @@ needs no secrets and no write scopes; fork PRs cannot exfiltrate secrets through
 `persist-credentials: false`.
 
 ## 11. Privacy
-SkillGuard runs the scan in the GitHub runner and uploads **no repository source code to
-NOMOS/SkillGuard**. Reports stay in the runner workspace by default. No cookies, no tracking.
+AgentNOMOS Skill Scanner runs the scan in the GitHub runner and uploads **no repository source code to
+NOMOS**. Reports stay in the runner workspace by default. No cookies, no tracking.
 If your workflow separately enables a GitHub artifact or SARIF upload (see §9), that **report**
 data is sent to GitHub under your repository's configuration — not to NOMOS.
 
 ## 12. No repository uploads to NOMOS
 `NO_SOURCE_UPLOAD_TO_NOMOS`. The Action performs analysis locally in the runner and sends no
-repository source code to NOMOS/SkillGuard. This is **not** a claim that "no data ever leaves the
+repository source code to NOMOS. This is **not** a claim that "no data ever leaves the
 runner": if you configure a GitHub artifact/SARIF upload step, that report data goes to **GitHub**
 under your own configuration.
 
@@ -77,7 +82,7 @@ under your own configuration.
 `NO_TELEMETRY`. No network calls, DNS, update checks, or analytics at scan time.
 
 ## 14. No secrets required
-The Action requires no GitHub secret, no OIDC token, and forwards no token to SkillGuard.
+The Action requires no GitHub secret, no OIDC token, and forwards no token to NOMOS.
 
 ## 15. No production receipt in this release
 This Action produces a **local scan result**, `NOT_A_SIGNED_PRODUCTION_RECEIPT`. It does not call the
@@ -105,11 +110,11 @@ commit SHAs.
 See [`SECURITY.md`](SECURITY.md).
 
 ## 20. Claim boundary
-> SkillGuard reports static indicators and policy findings. It does not certify a repository as safe,
+> AgentNOMOS Skill Scanner reports static indicators and policy findings. It does not certify a repository as safe,
 > secure, vulnerability-free, or legally compliant.
 
 ## 21. License and copyright
 Licensed under **MIT No Attribution** (`SPDX-License-Identifier: MIT-0`); see [`LICENSE`](LICENSE).
-Copyright (c) 2026 Murat Keskin, trading as FeedOracle Technologies. **SkillGuard** and **AgentNOMOS**
+Copyright (c) 2026 Murat Keskin, trading as FeedOracle Technologies. **AgentNOMOS Skill Scanner** (formerly **SkillGuard**) and **AgentNOMOS**
 are product/brand names of the copyright holder and are not separate legal entities. This is not a
 trademark-clearance statement.

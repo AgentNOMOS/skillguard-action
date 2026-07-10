@@ -1,7 +1,7 @@
-# Safe default SkillGuard workflow.
+# Safe default AgentNOMOS Skill Scanner workflow.
 # Untrusted-fork-PR safe: read-only token, no secrets, no id-token, no write scopes.
 # Third-party actions are pinned to full commit SHAs.
-name: SkillGuard
+name: AgentNOMOS Skill Scanner
 
 on:
   pull_request:
@@ -24,8 +24,8 @@ jobs:
           submodules: false
           lfs: false
 
-      - name: Run SkillGuard
-        uses: AgentNOMOS/skillguard-action@v0.1.1
+      - name: Run AgentNOMOS Skill Scanner
+        uses: AgentNOMOS/skillguard-action@v0.2.0
         with:
           path: .
           policy: default.v0.1

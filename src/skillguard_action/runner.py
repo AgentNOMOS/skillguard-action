@@ -1,4 +1,4 @@
-"""runner.py — SkillGuard Action orchestration (local, static, offline).
+"""runner.py — AgentNOMOS Skill Scanner Action orchestration (local, static, offline).
 
 Pipeline: verify vendored engine integrity → resolve + contain the workspace path
 → §9 path-safety + resource-limit preflight (no symlink follow; skip special files;

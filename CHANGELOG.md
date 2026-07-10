@@ -1,7 +1,17 @@
 # Changelog
 
-All notable changes to the SkillGuard GitHub Action are documented here.
+All notable changes to the AgentNOMOS Skill Scanner GitHub Action (previously SkillGuard) are documented here.
 This project adheres to Semantic Versioning.
+
+## [0.2.0] — 2026-07-10
+Public product rename (no scanner-engine, policy, or receipt-schema change).
+
+- Public product name changed from **SkillGuard** to **AgentNOMOS Skill Scanner** to avoid a public
+  name collision and align with the AgentNOMOS parent brand.
+- Repository path (`AgentNOMOS/skillguard-action`), Action usage path, verification endpoints, receipt
+  IDs, signing domain, and package/module names are **unchanged for backward compatibility**.
+- Existing signed receipts and technical namespaces remain valid and unchanged; no new receipt issued.
+- No scanner-engine, policy, or receipt-schema change; no customer receipt issuance.
 
 ## [0.1.1] — 2026-07-10
 Pre-launch remediation (docs + input enforcement; no scanner-engine behavior change).

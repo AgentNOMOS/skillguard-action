@@ -1,7 +1,7 @@
-# Security policy
+# Security policy — AgentNOMOS Skill Scanner
 
 ## Supported versions
-Only the latest published release of the SkillGuard GitHub Action receives security fixes.
+Only the latest published release of the AgentNOMOS Skill Scanner GitHub Action receives security fixes.
 
 | Version | Supported |
 |---|---|
@@ -15,7 +15,7 @@ Only the latest published release of the SkillGuard GitHub Action receives secur
 - **No secrets.** The Action requires no GitHub secret or OIDC token and forwards none.
 - **Fork-PR safe.** Designed for `on: pull_request` with `permissions: contents: read`; never
   `pull_request_target`. Untrusted PRs cannot obtain secrets or write scopes through it.
-- **No source upload to NOMOS.** Reports remain in the runner workspace; SkillGuard uploads no
+- **No source upload to NOMOS.** Reports remain in the runner workspace; AgentNOMOS Skill Scanner uploads no
   repository source to NOMOS. (A GitHub artifact/SARIF upload you configure yourself goes to GitHub
   under your configuration.)
 - **Injection-hardened.** Untrusted file names / finding text are escaped before reaching
@@ -32,14 +32,14 @@ for an undisclosed vulnerability.
 
 - **Preferred:** open a private [GitHub Security Advisory](https://github.com/AgentNOMOS/skillguard-action/security/advisories/new)
   on this repository.
-- **Alternative:** email **info@agentnomos.com** with subject `SkillGuard security report`.
+- **Alternative:** email **info@agentnomos.com** with subject `AgentNOMOS Skill Scanner security report`.
 
 Please include, where possible: the affected version/commit, a clear description and impact, minimal
 reproduction steps or a proof of concept, and any relevant logs — **with secrets, tokens, and personal
 data removed**. Do **not** include secrets, credentials, or personal data in a report.
 
 ## Scope
-In scope: the SkillGuard Action code and bundled engine in this repository (input handling, path/
+In scope: the AgentNOMOS Skill Scanner Action code and bundled engine in this repository (input handling, path/
 resource safety, injection hardening, engine-integrity verification, report generation).
 
 Out of scope: GitHub Actions platform issues; vulnerabilities in *your* workflow configuration

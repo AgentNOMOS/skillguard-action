@@ -106,7 +106,7 @@ def build_sarif(report: Dict) -> Dict:
         "version": "2.1.0",
         "runs": [{
             "tool": {"driver": {
-                "name": "SkillGuard",
+                "name": "AgentNOMOS Skill Scanner",
                 "informationUri": "https://verify.skillguard.agentnomos.com/",
                 "version": report["action_version"],
                 "rules": [rules[k] for k in sorted(rules)],
@@ -128,7 +128,7 @@ def build_summary(report: Dict) -> str:
     v = report["verdict"]
     s = report["summary"]
     lines = [
-        "## SkillGuard scan",
+        "## AgentNOMOS Skill Scanner scan",
         "",
         f"**Verdict:** {_VERDICT_ICON.get(v, '')} `{e(v)}`  ·  "
         f"**Coverage:** `{e(report['coverage_status'])}`  ·  "
