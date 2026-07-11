@@ -25,7 +25,7 @@ jobs:
           lfs: false
 
       - name: Run AgentNOMOS Skill Scanner
-        uses: AgentNOMOS/skillguard-action@v0.2.0
+        uses: AgentNOMOS/skillguard-action@v0.2.1
         with:
           path: .
           policy: default.v0.1

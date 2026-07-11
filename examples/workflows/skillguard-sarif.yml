@@ -26,7 +26,7 @@ jobs:
 
       - name: Run AgentNOMOS Skill Scanner
         id: skillguard
-        uses: AgentNOMOS/skillguard-action@v0.2.0
+        uses: AgentNOMOS/skillguard-action@v0.2.1
         with:
           path: .
           policy: default.v0.1

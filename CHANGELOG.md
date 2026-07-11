@@ -3,6 +3,18 @@
 All notable changes to the AgentNOMOS Skill Scanner GitHub Action (previously SkillGuard) are documented here.
 This project adheres to Semantic Versioning.
 
+## [0.2.1] — 2026-07-11
+Version-stamp correction (no scanner-engine, policy, or receipt-schema change).
+
+- Corrected `__version__` from `0.1.1` to `0.2.1` so the emitted JSON report (`action_version`)
+  and SARIF (`driver.version`) self-report the actual released version. In v0.2.0 these fields
+  still reported `0.1.1` because the version constant was not bumped during the public rename.
+- No engine, policy, schema, output-format, or behavior change; the sealed engine is UNCHANGED
+  (`PUBLIC_SAFE_ENGINE_SEAL` and `engine/INTEGRITY.sha256` unchanged). The example workflow pins
+  and the dist package manifest are updated to `v0.2.1`; `dist/SHA256SUMS` is regenerated for the
+  changed public-facing files.
+- Tags `v0.1.0`, `v0.1.1`, and `v0.2.0` remain immutable and unchanged.
+
 ## [0.2.0] — 2026-07-10
 Public product rename (no scanner-engine, policy, or receipt-schema change).
 
